@@ -2,7 +2,6 @@
 import React, { useState, useContext, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/authContext";
-import { apiUrl } from "../../api";
 import {
   GraduationCap, Lightbulb, Pencil, Microscope, BookOpen,
   FlaskConical, Globe, Laptop, Smartphone, FileText, MapPin
@@ -37,7 +36,7 @@ const Login = () => {
     // console.log("🚀 Login Form Submit:", formData, "Active Tab:", activeTab);
 
     try {
-      const response = await fetch(apiUrl("/api/auth/login"), {
+      const response = await fetch("http://localhost:5000/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

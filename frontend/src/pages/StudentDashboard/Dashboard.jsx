@@ -14,7 +14,6 @@ import Proforma from "./Forms/Proforma";
 import G1 from "./Forms/G1";
 import Transcript from "./Forms/Transcript";
 import TrackingCards from "./TrackingCards";
-import { apiUrl } from "../../api";
 
 const formsList = [
   { title: "Proforma Form" },
@@ -80,7 +79,7 @@ const StudentDashboard = () => {
 
       try {
         // console.log("📡 Fetching Student Profile...");
-        const res = await fetch(apiUrl("/api/users/student/me"), {
+        const res = await fetch("http://localhost:5000/api/users/student/me", {
           headers: {
             Authorization: `Bearer ${sessionStorage.getItem("token")}`,
           },
@@ -99,7 +98,7 @@ const StudentDashboard = () => {
   useEffect(() => {
     const fetchRequests = async () => {
       try {
-        const res = await fetch(apiUrl("/api/requests/my"), {
+        const res = await fetch("http://localhost:5000/api/requests/my", {
           headers: {
             Authorization: `Bearer ${sessionStorage.getItem("token")}`,
 
@@ -352,5 +351,3 @@ const StudentDashboard = () => {
 };
 
 export default StudentDashboard;
-
-

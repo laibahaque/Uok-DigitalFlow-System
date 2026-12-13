@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { CheckCircle, Clock, Send, Calendar } from "lucide-react";
-import { apiUrl } from "../../api";
 
 const baseStatuses = [
   "Submitted",
@@ -45,7 +44,7 @@ const TrackingCards = ({ requestId }) => {
 
       try {
         const res = await fetch(
-          apiUrl(`/api/requests/${requestId}/logs`),
+          `http://localhost:5000/api/requests/${requestId}/logs`,
           {
             headers: {
               Authorization: `Bearer ${sessionStorage.getItem("token")}`,

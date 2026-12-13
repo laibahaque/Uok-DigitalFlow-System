@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import jsPDF from "jspdf";
-import { apiUrl } from "../../../api";
 
 const Proforma = ({ userId, studentInfo, selectedForm }) => {
   const [form, setForm] = useState({
@@ -81,8 +80,7 @@ const Proforma = ({ userId, studentInfo, selectedForm }) => {
     if (!validateForm()) return;
 
     try {
-      const res = await fetch(apiUrl("/api/requests/proforma"), {
-
+      const res = await fetch("http://localhost:5000/api/requests/proforma", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -118,7 +116,7 @@ const Proforma = ({ userId, studentInfo, selectedForm }) => {
 
     try {
       // 🔎 Check backend se
-      const res = await fetch(apiUrl("/api/requests/check-regular"), {
+      const res = await fetch("http://localhost:5000/api/requests/check-regular", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

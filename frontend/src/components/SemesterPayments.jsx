@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Search } from "lucide-react";
-import { apiUrl, authHeaders } from "../api";
 
 const SemesterPayments = ({ departmentName }) => {
   const [data, setData] = useState([]);
@@ -15,11 +14,8 @@ const SemesterPayments = ({ departmentName }) => {
   useEffect(() => {
     const fetchPayments = async () => {
       try {
-        const encodedDept = encodeURIComponent(departmentName);
-        const res = await axios.get(
-          apiUrl(`/api/semester_payments/${encodedDept}`),
-          { headers: authHeaders() }
-        );
+        const encodedDept = encodeURIComponent(departmentName); // ✅ encode spaces
+        const res = await axios.get(`http://localhost:5000/api/semester_payments/${encodeURIComponent(departmentName)}`);
 
         setData(res.data);
       } catch (err) {

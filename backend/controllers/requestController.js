@@ -88,16 +88,6 @@ const submitProformaRequest = async (req, res) => {
 const getRequestLogs = async (req, res) => {
   try {
     const { requestId } = req.params;
-    const request = await getRequestByIdWithStudent(requestId);
-    if (!request) {
-      return res.status(404).json({ message: "Request not found" });
-    }
-    if (
-      req.user.role === "student" &&
-      Number(request.student_user_id) !== Number(req.user.id)
-    ) {
-      return res.status(403).json({ message: "Cannot access another student's request" });
-    }
     const data = await getLogsByRequest(requestId);
     return res.status(200).json(data);
   } catch (err) {
@@ -130,7 +120,7 @@ const checkDuplicateRegular = async (req, res) => {
 const getMyRequests = async (req, res) => {
   console.log("🔥 getMyRequests controller reached, user:", req.user);
   try {
-    await getMyRequestsFromModel(req, res);
+    const data = await getMyRequestsFromModel(req, res);
     // Model already sends response, no need to send again
   } catch (err) {
     console.error("getMyRequests error:", err);
@@ -335,7 +325,7 @@ const updateRequestByFaculty = async (req, res) => {
 
     // ✅ Main table update
     const result = await updateRequestStatusInModel(id, status);
-    if (result.rowCount === 0) {
+    if (result.affectedRows === 0) {
       return res.status(404).json({ message: "❌ Request not found" });
     }
 
@@ -388,7 +378,7 @@ const updateRequestByUniAdmin = async (req, res) => {
 
     // ✅ Main table me update karo
     const result = await updateRequestStatusInModel(id, newStatus);
-    if (result.rowCount === 0) {
+    if (result.affectedRows === 0) {
       return res.status(404).json({ message: "❌ Request not found" });
     }
 

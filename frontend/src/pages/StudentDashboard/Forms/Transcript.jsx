@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import jsPDF from "jspdf";
-import { apiUrl } from "../../../api";
 
 const Transcript = ({ userId, studentInfo }) => {
   const [form, setForm] = useState({
@@ -62,8 +61,7 @@ const Transcript = ({ userId, studentInfo }) => {
     if (!validateForm()) return;
 
     try {
-      const res = await fetch(apiUrl("/api/requests/transcript"), {
-
+      const res = await fetch("http://localhost:5000/api/requests/transcript", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -98,8 +96,7 @@ const Transcript = ({ userId, studentInfo }) => {
 
     try {
       // 🔎 check backend for duplicate transcript
-      const res = await fetch(apiUrl("/api/requests/check-transcript"), {
-
+      const res = await fetch("http://localhost:5000/api/requests/check-transcript", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

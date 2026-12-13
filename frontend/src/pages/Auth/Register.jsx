@@ -1,8 +1,7 @@
-//  Register.jsx
-import React, { useState, useEffect } from "react";
+
+import React, { useState, useContext, useEffect } from "react";
 
 import { Link, useNavigate } from "react-router-dom";
-import { apiUrl } from "../../api";
 import {
   GraduationCap,
   Lightbulb,
@@ -47,9 +46,16 @@ const Register = () => {
 const handleSubmit = async (e) => {
   e.preventDefault();
 
+  console.log("Sending data to backend:", {
+    seatNumber: formData.seatNumber,
+    email: formData.email,
+    department: formData.department,
+    password: formData.password,
+  });
+
   try {
     // Sending POST request to backend
-      const response = await fetch(apiUrl("/api/auth/register"), {
+    const response = await fetch("http://localhost:5000/api/auth/register", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",  // Ensuring that data is in JSON format
@@ -254,5 +260,3 @@ const handleSubmit = async (e) => {
 };
 
 export default Register;
-
-

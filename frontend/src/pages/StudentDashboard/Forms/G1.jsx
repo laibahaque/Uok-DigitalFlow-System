@@ -1,6 +1,7 @@
 // 📂 src/components/G1Form.jsx
 import React, { useState, useEffect } from "react";
 import jsPDF from "jspdf";
+import { apiUrl, authHeaders } from "../../../api";
 
 export default function G1Form({ userId, studentInfo, selectedForm }) {
   // -------------------- States --------------------
@@ -58,7 +59,9 @@ export default function G1Form({ userId, studentInfo, selectedForm }) {
 
     if (!updated.includes(sem)) return; // skip if unchecked
     try {
-      const res = await fetch(`http://localhost:5000/api/courses/${userId}/${sem}`);
+      const res = await fetch(apiUrl(`/api/courses/${userId}/${sem}`), {
+        headers: authHeaders(),
+      });
       const data = await res.json();
       setAvailableCourses(data);
     } catch (err) {
@@ -111,7 +114,7 @@ export default function G1Form({ userId, studentInfo, selectedForm }) {
     if (!validateForm()) return;
 
     try {
-      const res = await fetch("http://localhost:5000/api/requests/check-duplicate-g1", {
+      const res = await fetch(apiUrl("/api/requests/check-duplicate-g1"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -164,7 +167,7 @@ export default function G1Form({ userId, studentInfo, selectedForm }) {
 
 
     try {
-      const res = await fetch("http://localhost:5000/api/requests/g1", {
+      const res = await fetch(apiUrl("/api/requests/g1"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

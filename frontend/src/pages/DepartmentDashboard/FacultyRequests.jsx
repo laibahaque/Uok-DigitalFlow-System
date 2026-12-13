@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { ClipboardCheck } from "lucide-react";
+import { apiUrl } from "../../api";
 const Requests = () => {
     const [requests, setRequests] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -16,7 +17,7 @@ const Requests = () => {
                 if (!token) return;
 
                 const res = await axios.get(
-                    "http://localhost:5000/api/requests/submitted",
+                    apiUrl("/api/requests/submitted"),
                     {
                         headers: { Authorization: `Bearer ${token}` },
                     }
@@ -48,7 +49,7 @@ const Requests = () => {
             const token = user?.token;
 
             await axios.put(
-                `http://localhost:5000/api/requests/${id}/status`,
+                apiUrl(`/api/requests/${id}/status`),
                 { status },
                 { headers: { Authorization: `Bearer ${token}` } }
             );

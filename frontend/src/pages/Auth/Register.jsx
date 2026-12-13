@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 
 import logo from "../../assets/logo.png";
+import { apiUrl } from "../../api";
 const Register = () => {
   const navigate = useNavigate();
   useEffect(() => {
@@ -46,16 +47,9 @@ const Register = () => {
 const handleSubmit = async (e) => {
   e.preventDefault();
 
-  console.log("Sending data to backend:", {
-    seatNumber: formData.seatNumber,
-    email: formData.email,
-    department: formData.department,
-    password: formData.password,
-  });
-
   try {
     // Sending POST request to backend
-    const response = await fetch("http://localhost:5000/api/auth/register", {
+    const response = await fetch(apiUrl("/api/auth/register"), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",  // Ensuring that data is in JSON format

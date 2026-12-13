@@ -23,8 +23,6 @@ const submitProformaRequest = async (req, res) => {
   try {
     const studentId = req.user.id;
     const { form_type, sem_num, exam_type } = req.body;
-    console.log("📥 Incoming Proforma Request:", { form_type, sem_num, exam_type });
-
     if (!form_type || !sem_num || !exam_type) {
       return res.status(400).json({
         message: "⚠️ Missing required fields: form_type, sem_num, or exam_type",
@@ -88,6 +86,16 @@ const submitProformaRequest = async (req, res) => {
 const getRequestLogs = async (req, res) => {
   try {
     const { requestId } = req.params;
+    const request = await getRequestByIdWithStudent(requestId);
+    if (!request) {
+      return res.status(404).json({ message: "Request not found" });
+    }
+    if (
+      req.user.role === "student" &&
+      Number(request.student_user_id) !== Number(req.user.id)
+    ) {
+      return res.status(403).json({ message: "Cannot access another student's request" });
+    }
     const data = await getLogsByRequest(requestId);
     return res.status(200).json(data);
   } catch (err) {
@@ -118,7 +126,6 @@ const checkDuplicateRegular = async (req, res) => {
   }
 };
 const getMyRequests = async (req, res) => {
-  console.log("🔥 getMyRequests controller reached, user:", req.user);
   try {
     const data = await getMyRequestsFromModel(req, res);
     // Model already sends response, no need to send again

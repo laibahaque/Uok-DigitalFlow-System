@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { apiUrl } from "../../api";
 
 const Profile = ({ profile, userId }) => {
   const [oldPassword, setOldPassword] = useState("");
@@ -8,7 +9,7 @@ const Profile = ({ profile, userId }) => {
 
   const handleChangePassword = async () => {
     try {
-      const res = await fetch(`http://localhost:5000/api/users/password`, {
+      const res = await fetch(apiUrl("/api/users/password"), {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

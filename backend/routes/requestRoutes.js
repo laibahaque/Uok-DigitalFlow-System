@@ -26,11 +26,16 @@ router.post("/g1", verifyToken, authorizeRoles("student"), submitG1Request);
 
 // 📌 Get logs for a request
 router.get("/:requestId/logs", verifyToken, getRequestLogs);
-router.post("/auto-complete", autoCompleteRequests);
+router.post(
+  "/auto-complete",
+  verifyToken,
+  authorizeRoles("university-admin"),
+  autoCompleteRequests
+);
 // 📌 Check duplicate Regular request
-router.post("/check-regular", verifyToken, checkDuplicateRegular);
-router.post("/check-transcript", verifyToken, checkDuplicateTranscript);
-router.post("/check-duplicate-g1", verifyToken, checkDuplicateG1);
+router.post("/check-regular", verifyToken, authorizeRoles("student"), checkDuplicateRegular);
+router.post("/check-transcript", verifyToken, authorizeRoles("student"), checkDuplicateTranscript);
+router.post("/check-duplicate-g1", verifyToken, authorizeRoles("student"), checkDuplicateG1);
 
 router.post(
   "/transcript",

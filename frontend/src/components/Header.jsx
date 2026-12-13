@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { Bell, User, LogOut } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/authContext";
+import { apiUrl } from "../api";
 
 const Header = ({ onNotificationClick }) => {
   const { user, logout } = useContext(AuthContext);
@@ -16,7 +17,7 @@ const Header = ({ onNotificationClick }) => {
     if (!user) return;
     const fetchNotifications = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/notifications", {
+        const res = await fetch(apiUrl("/api/notifications"), {
           headers: { Authorization: `Bearer ${user.token}` },
         });
         const data = await res.json();
@@ -35,8 +36,8 @@ const Header = ({ onNotificationClick }) => {
       try {
         let url =
           user.role === "student"
-            ? "http://localhost:5000/api/users/student/me"
-            : "http://localhost:5000/api/users/admin/me";
+            ? apiUrl("/api/users/student/me")
+            : apiUrl("/api/users/admin/me");
 
         const res = await fetch(url, {
           headers: { Authorization: `Bearer ${user.token}` },
@@ -55,7 +56,7 @@ const Header = ({ onNotificationClick }) => {
   // ✅ Mark as Read + Auto-close + Redirect
   const handleReadNotification = async (id) => {
     try {
-      await fetch(`http://localhost:5000/api/notifications/${id}/read`, {
+      await fetch(apiUrl(`/api/notifications/${id}/read`), {
         method: "PUT",
         headers: { Authorization: `Bearer ${user.token}` },
       });

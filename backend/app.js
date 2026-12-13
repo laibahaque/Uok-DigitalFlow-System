@@ -13,7 +13,27 @@ const notificationRoutes = require("./routes/notificationRoutes");
 dotenv.config();
 const app = express();
 
-app.use(cors());
+const allowedOrigins = (process.env.FRONTEND_URL || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+if (process.env.NODE_ENV === "production" && allowedOrigins.length === 0) {
+  throw new Error("FRONTEND_URL must be set in production");
+}
+
+app.use(
+  cors({
+    origin: allowedOrigins.length
+      ? (origin, callback) => {
+          if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+          }
+          return callback(new Error("Origin not allowed by CORS"));
+        }
+      : true,
+  })
+);
 app.use(express.json());
 
 // Routes

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Search } from "lucide-react"; // icon for search
+import { apiUrl, authHeaders } from "../api";
 
 const Attendance = ({ departmentName }) => {
   const [data, setData] = useState([]);
@@ -15,7 +16,8 @@ const Attendance = ({ departmentName }) => {
     const fetchAttendance = async () => {
       try {
         const res = await axios.get(
-          `http://localhost:5000/api/attendance/${departmentName}`
+          apiUrl(`/api/attendance/${encodeURIComponent(departmentName)}`),
+          { headers: authHeaders() }
         );
         setData(res.data);
       } catch (err) {

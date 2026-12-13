@@ -33,6 +33,7 @@ All 11 table counts match the isolated MariaDB restore and the preserved XAMPP s
 - Railway is signed in, but the account shows `Trial Ended`. The existing `react-mysql-connect` service is offline and its one-year-old deployment failed during build. No Railway project or service was changed.
 - Render is signed in and has no existing services. A free `uok-digital-backend` web service was prepared, but Render paused creation at its card-verification dialog. No card or payment method was entered. No paid plan or paid instance was selected.
 - Vercel remains authenticated, but no UOK frontend project has been created yet.
+- The remaining deployment host will be Vercel Hobby: the Express backend is being prepared as a serverless function, avoiding Railway paid capacity and Render card verification.
 
 ## Resume investigation status
 

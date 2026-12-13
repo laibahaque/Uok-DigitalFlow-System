@@ -4,6 +4,36 @@ Investigation date: 2026-12-13
 
 **No service was deployed, no cloud project or database was created, and no production records were changed.** The two original local database folders were only read to make and verify separate inspection copies. The inspection copies and local MariaDB processes have since been removed.
 
+## Live deployment progress - 2026-12-13
+
+- **GitHub:** latest source pushed to `laibahaque/Uok-DigitalFlow-System`, branch `main`, commit `6ba5b51`.
+- **Supabase organization:** `Laiba UOK Digital System`, organization ref `jwahmxtlfylbeoyyxstc`, Free plan.
+- **Supabase project:** `UOK-Digital-System`, project ref `uwmdrkmgiiyrbmpyzlqp`, region `ap-southeast-1` (Southeast Asia / Singapore), database healthy.
+- **Migration:** successful one-transaction PostgreSQL migration with RLS enabled. The original DPAPI backups and local originals were not modified.
+
+| PostgreSQL table | Migrated rows |
+|---|---:|
+| `attendence` | 68 |
+| `courses` | 68 |
+| `departments_sci` | 3 |
+| `notifications` | 109 |
+| `request_logs` | 16 |
+| `requests` | 5 |
+| `roles` | 3 |
+| `semester_payments` | 44 |
+| `semester_results` | 34 |
+| `students` | 11 |
+| `users` | 4 |
+| **Total** | **365** |
+
+All 11 table counts match the isolated MariaDB restore and the preserved XAMPP source copy. No record count differs.
+
+### Provider deployment blockers
+
+- Railway is signed in, but the account shows `Trial Ended`. The existing `react-mysql-connect` service is offline and its one-year-old deployment failed during build. No Railway project or service was changed.
+- Render is signed in and has no existing services. A free `uok-digital-backend` web service was prepared, but Render paused creation at its card-verification dialog. No card or payment method was entered. No paid plan or paid instance was selected.
+- Vercel remains authenticated, but no UOK frontend project has been created yet.
+
 ## Resume investigation status
 
 ### PostgreSQL / MariaDB compatibility

@@ -34,6 +34,8 @@ All 11 table counts match the isolated MariaDB restore and the preserved XAMPP s
 - Render is signed in and has no existing services. A free `uok-digital-backend` web service was prepared, but Render paused creation at its card-verification dialog. No card or payment method was entered. No paid plan or paid instance was selected.
 - Vercel remains authenticated, but no UOK frontend project has been created yet.
 - The remaining deployment host will be Vercel Hobby: the Express backend is being prepared as a serverless function, avoiding Railway paid capacity and Render card verification.
+- Vercel Hobby project `uok-digital-flow-system` was created for the backend and connected to `main/backend`. A production deployment attempt is not currently serving: Vercel reports no Production Deployment / build error status. The Supabase environment variables were configured in the import form, but build/runtime verification did not complete.
+- The Vercel frontend project has not been created or deployed, and no frontend or backend live URL can be confirmed yet.
 
 ## Resume investigation status
 
